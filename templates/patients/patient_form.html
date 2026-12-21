@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="card">
+<h1>{{ heading }}</h1>
+<br>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Saqlash</button>
+  <a class="btn gray" href="{% url 'patient_list' %}">Bekor qilish</a>
+</form>
+</div>
+{% endblock %}

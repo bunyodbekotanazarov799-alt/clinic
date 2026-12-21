@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ obj }}{% endblock %}
+{% block content %}
+<div class="card">
+<h1>{{ obj }}</h1>
+<br>
+<dl>
+  <dt>F.I.Sh</dt><dd>{{ obj.full_name }}</dd>
+  <dt>Yoshi</dt><dd>{{ obj.age }}</dd>
+  <dt>Tashxis</dt><dd>{{ obj.diagnosis }}</dd>
+  <dt>Shifokor</dt><dd>{{ obj.get_doctor_display }}</dd>
+  <dt>Qabul sanasi</dt><dd>{{ obj.visit_date|date:"d.m.Y" }}</dd>
+  <dt>Qo'shilgan vaqt</dt><dd>{{ obj.created_at|date:"d.m.Y H:i" }}</dd>
+</dl>
+<a class="btn" href="{% url 'patient_update' obj.pk %}">Tahrirlash</a>
+<a class="btn red" href="{% url 'patient_delete' obj.pk %}">O'chirish</a>
+<a class="btn gray" href="{% url 'patient_list' %}">Ro'yxatga qaytish</a>
+</div>
+{% endblock %}

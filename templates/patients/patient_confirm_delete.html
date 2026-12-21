@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}O'chirish{% endblock %}
+{% block content %}
+<div class="card">
+<h1>O'chirishni tasdiqlang</h1>
+<br>
+<p><b>{{ obj }}</b> o'chirilsinmi? Bu amalni qaytarib bo'lmaydi.</p>
+<form method="POST">
+  {% csrf_token %}
+  <button class="btn red" type="submit">Ha, o'chirish</button>
+  <a class="btn gray" href="{% url 'patient_detail' obj.pk %}">Yo'q, bekor qilish</a>
+</form>
+</div>
+{% endblock %}
